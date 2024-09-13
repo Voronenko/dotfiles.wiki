@@ -2,6 +2,8 @@
 
 On this page, theory and examples is copied from  [https://inconclusive.medium.com/sharing-passwords-with-git-gpg-and-pass-628c2db2a9de](https://inconclusive.medium.com/sharing-passwords-with-git-gpg-and-pass-628c2db2a9de) 
 
+Default password git location `~/.password-store/`
+
 # Setting up GnuPG
 
 We will generate two keys (or rather pairs of keys): a master key and an encryption subkey. The (private) master key should ideally be kept offline for maximum security while the subkey can be stored on your computer. In case your system is compromised, the master key is still safe and it can be used to issue a [revocation certificate](https://www.gnupg.org/gph/en/manual.html#AEN305) for the subkey.
