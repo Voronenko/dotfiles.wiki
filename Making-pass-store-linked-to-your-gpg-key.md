@@ -110,6 +110,7 @@ A quick tip before setting up `pass`: use `shred -u` instead of `rm` when deleti
 
 First, the password store — the directory containing all encrypted passwords — needs to be initialised. It’s also best to synchronise it with Git to avoid losing access to all your accounts if you spill your coffee on your laptop.
 
+```sh
 $ gpg2 --list-keys  
 /home/alice/.gnupg/pubring.kbx  
 \-------------------------------  
@@ -122,9 +123,11 @@ Password store initialized for 2D73209777E12843C8483F4B2C8607E19D882192
 $ pass git init  
 Initialized empty Git repository in /home/alice/.password-store/.git/  
 $ pass git remote add origin git@github.com:alice/pass.git
+```
 
 It is now ready for new passwords to be generated. Let’s generate one for your bank account.
 
+```sh
 $ pass generate -c bigbank 30  
 \[master (root-commit) 6c0f9b0\] Add generated password for bigbank.  
  4 files changed, 2 insertions(+)  
@@ -132,6 +135,7 @@ $ pass generate -c bigbank 30
  create mode 100644 .gpg-id  
  create mode 100644 bigbank.gpg  
 Copied bigbank to clipboard. Will clear in 45 seconds.
+```
 
 This will generate a 30-character random password, encrypt it with your public GPG key and — as you can see — create a new commit in the repository. `pass git` is simply a wrapper around `git` so you can use it as you normally do for other repositories.
 
@@ -141,6 +145,7 @@ Later on, you can retrieve the password by using `pass show -c bigbank` or just 
 
 Let’s push the commit to Github.
 
+```sh
 $ pass git push  
 Enumerating objects: 6, done.  
 Counting objects: 100% (6/6), done.  
@@ -150,28 +155,31 @@ Writing objects: 100% (6/6), 2.24 KiB | 2.24 MiB/s, done.
 Total 6 (delta 0), reused 0 (delta 0)  
 To git@github.com:alice/pass.git  
  \* \[new branch\]      master -> master
+```
 
+# Storing additional information
 
-Storing additional information
 pass -c bigbank will only copy the first line of the file to the clipboard. That means you can store the password on the first line and any other information in the rest of the file such as your username.
 
+```sh
 $ pass edit bigbank
 [master ad24857] Edit password for bigbank using nvim.
  1 file changed, 0 insertions(+), 0 deletions(-)
  rewrite bigbank.gpg (100%)
 This command opens your editor and allows you to edit the file. You can set the environment variable EDITOR to your editor of choice.
-
+```
 
 # Replacing old passwords
 
 Using a password manager doesn’t mean passwords don’t need to be changed on a regular basis. Issuing the same command as above will work but will overwrite the whole file, including any additional information that you may have added. The correct way to do it is to use `--in-place`.
 
+```sh
 $ pass generate --in-place -c bigbank 30  
 \[master 097075e\] Replace generated password for bigbank.  
  1 file changed, 0 insertions(+), 0 deletions(-)  
  rewrite bigbank.gpg (100%)  
 Copied bigbank to clipboard. Will clear in 45 seconds.
-
+```
 
 # Sharing passwords with a team
 
@@ -181,34 +189,45 @@ In this section, I’ll take a different approach where passwords are stored in 
 
 First, we need to create the password store and initialise it with the public keys of team members.
 
+```sh
 $ PASSWORD\_STORE\_DIR=~/awesome-project/secrets pass init 2D73209777E12843C8483F4B2C8607E19D882192  
 mkdir: created directory '/home/alice/awesome-project/secrets/'  
 Password store initialized for 2D73209777E12843C8483F4B2C8607E19D882192
+```
 
 As you can see, the environment variable `PASSWORD_STORE_DIR` allows us to specify a different directory for the password store. Having to remember to set this variable every time you want a password would be annoying though, so let's create a `.envrc` file at the root of the repository.
 
-#!/usr/bin/env bashset -euxo pipefailexport PASSWORD\_STORE\_DIR="$PWD/secrets"
+```sh
+#!/usr/bin/env bash
+set -euxo pipefail
+export PASSWORD\_STORE\_DIR="$PWD/secrets"
+```
 
 After running `direnv allow`, this script will automatically be picked up and ran by `direnv` when you `cd` into the repository.
 
 Let’s commit these.
 
+```sh
 $ git add -p .envrc secrets/.gpg-id   
 $ git commit -m "Initialise password store"  
 \[master (root-commit) b13567d\] Initialise password store  
  2 files changed, 6 insertions(+)  
  create mode 100644 .envrc  
  create mode 100644 secrets/.gpg-id
-
+```
 
 # Adding and removing team mates
 
 After having set up GnuPG, Bob, a new team member, can communicate his public key to the rest of the team. The public key can be exported with `gpg`.
 
+```sh
 $ gpg2 --export --armor 4C7D8DE51D2780E898B0BF230B48F5750A41A46B > ~/publickey
+```
+
 
 Alice can then import it, tell GPG she trusts the key really belongs to Bob and add the key to the password store.
 
+```sh
 $ gpg2 --import ~/publickey  
 gpg: key 0B48F5750A41A46B: public key "Bob <bob@example.com>" imported  
 gpg: Total number processed: 1  
@@ -232,20 +251,27 @@ gpg: marginals needed: 3  completes needed: 1  trust model: pgp
 gpg: depth: 0  valid:   2  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 2u  
 gpg: next trustdb check due at 2023-07-23  
 example: reencrypting to 81E8016ABB301F1E DD2FFD3598EBCD77
+```
 
 `pass` re-encrypts passwords with the new key. And that's it. You only one push away from sharing secrets with somebody new.
 
 But now imagine Bob was only hired for a mission of 6 months. What happens then?
 
+```sh
 $ pass init \`cat secrets/.gpg-id | grep -v 4C7D8DE51D2780E898B0BF230B48F5750A41A46B\`  
 Password store initialized for 2D73209777E12843C8483F4B2C8607E19D882192  
 example: reencrypting to 81E8016ABB301F1E
+```
 
 Removing somebody from the team is a bit more complicated than that, though. Indeed, simply removing the key is not enough. That person might have a copy of the repository on her laptop with passwords encrypted with his public key or have copied them somewhere else. There is only one solution: change your passwords.
 
 One last thing worth noting. Scripts in the repository can now make use of encrypted passwords by calling `pass` as follows.
 
-#!/usr/bin/env bashset -euxo pipefailsome-command --user developer --password "$(pass example)"
+```sh
+#!/usr/bin/env 
+bashset -euxo pipefail
+some-command --user developer --password "$(pass example)"
+```
 
 
 
