@@ -13,3 +13,7 @@ Welcome to the dotfiles wiki!
 [First steps for yubikey nitrokey](First-steps-for-yubikey---nitrokey)
 
 [Links to related smartcard blog articles](SmartCard)
+
+## Linux WSL on Windows with smart card
+
+[Forwarding USB port with smart key inside Windows WSL instance](Forwarding-yubikey-nitrokey-to-WSL-on-windows)
