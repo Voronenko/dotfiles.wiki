@@ -19,3 +19,7 @@ Welcome to the dotfiles wiki!
 ## Linux WSL on Windows with smart card
 
 [Forwarding USB port with smart key inside Windows WSL instance](Forwarding-yubikey-nitrokey-to-WSL-on-windows)
+
+## Roaming GPG encrypted password store
+
+[Configure pass password backend with your gpg key](Making-pass-store-linked-to-your-gpg-key)
