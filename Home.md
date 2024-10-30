@@ -14,6 +14,8 @@ Welcome to the dotfiles wiki!
 
 [Links to related smartcard blog articles](SmartCard)
 
+[Troubleshouting: how to fully reset gpg card on smartkey](Resetting-gpg-card-in-nitrokey)
+
 ## Linux WSL on Windows with smart card
 
 [Forwarding USB port with smart key inside Windows WSL instance](Forwarding-yubikey-nitrokey-to-WSL-on-windows)
