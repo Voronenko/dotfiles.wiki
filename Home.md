@@ -34,6 +34,11 @@ Should everything be ok, you should see reasonable output from `gpg2 --card-stat
 Should you see error `gpg: OpenPGP card not available: No SmartCard daemon` - you are missing smartcard daemon installed.
 On most of the debian systems - `sudo apt install scdaemon`
 
+If everything is ok, you should be able to encrypt some test.txt file with `gpg --output test.txt.gpg --encrypt --recipient F262FB038EFB3A88 test.txt`, also you should be able to decrypt the same message with `gpg --decrypt ./test.txt.gpg`
+
+Also at this moment should start working gpg commit signing, and pass git gpg backend
+
+
 
 
 [First steps for yubikey nitrokey](First-steps-for-yubikey---nitrokey)
