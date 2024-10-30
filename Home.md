@@ -29,6 +29,12 @@ Depending on state, you might want to kill/restart gpg agent with
 
 `pkill gpg-agent` or`gpgconf --kill gpg-agent`
 
+Should everything be ok, you should see reasonable output from `gpg2 --card-status`.
+
+Should you see error `gpg: OpenPGP card not available: No SmartCard daemon` - you are missing smartcard daemon installed.
+On most of the debian systems - `sudo apt install scdaemon`
+
+
 
 [First steps for yubikey nitrokey](First-steps-for-yubikey---nitrokey)
 
