@@ -54,3 +54,23 @@ Also at this moment should start working gpg commit signing, and pass git gpg ba
 ## Roaming GPG encrypted password store
 
 [Configure pass password backend with your gpg key](Making-pass-store-linked-to-your-gpg-key)
+
+## Weird playing with kernels
+
+Install on your risk not standard kernels - mainline
+
+```sh
+sudo add-apt-repository ppa:cappelikan/ppa
+sudo apt update
+
+sudo apt install mainline
+```
+
+to uninstall custom kernel - boot in a previous kernel - on a restart - hit space constantly.
+
+Reinstall older kernel, kind of
+```
+sudo apt-get install 6.9.3-76060903-generic --reinstall
+```
+
+to ensure that it will rebuilt itself and put as a default option for boot
