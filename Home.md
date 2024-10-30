@@ -4,4 +4,4 @@ Welcome to the dotfiles wiki!
 
 [Preparing multiboot USB drive with Ventoy](Multiboot-USB-drive)
 
-[Resize EFI partition to 1G with PartitionMagic](https://github.com/Voronenko/dotfiles/wiki/EFI-%E2%80%90-extend-partition)
+[Resize EFI partition to 1G with PartitionMagic](EFI-%E2%80%90-extend-partition)
