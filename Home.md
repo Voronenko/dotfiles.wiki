@@ -8,7 +8,11 @@ Welcome to the dotfiles wiki!
 
 ## Keyless workplace
 
-[Import signing GPG key stored on smart card](Configuring-github-gitlab-connectivity)
+For new working place requires few steps.
+
+[Import signing GPG key stored on smart card (1/2)](Configuring-github-gitlab-connectivity)
+
+Now you need to tell new workplace that you trust the gpg key on the smartcard
 
 [First steps for yubikey nitrokey](First-steps-for-yubikey---nitrokey)
 
