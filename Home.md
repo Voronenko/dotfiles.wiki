@@ -6,6 +6,12 @@ Welcome to the dotfiles wiki!
 
 [Resize EFI partition to 1G with PartitionMagic](EFI-%E2%80%90-extend-partition)
 
+Here you make partitions and install OS of your choice.
+Remember - if after install your new OS is not seen on a boot menu, check EFI partition first.
+BIOS might have F8 key to show uefi menu to choose the OS.
+
+Also your friend is `sudo bootctl list`
+
 ## Keyless workplace
 
 For new working place requires few steps.
