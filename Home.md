@@ -9,3 +9,7 @@ Welcome to the dotfiles wiki!
 ## Keyless workplace
 
 [Import signing GPG key stored on smart card](Configuring-github-gitlab-connectivity)
+
+[First steps for yubikey nitrokey](First-steps-for-yubikey---nitrokey)
+
+[Links to related smartcard blog articles](SmartCard)
