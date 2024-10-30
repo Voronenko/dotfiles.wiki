@@ -18,7 +18,17 @@ For new working place requires few steps.
 
 [Import signing GPG key stored on smart card (1/2)](Configuring-github-gitlab-connectivity)
 
-Now you need to tell new workplace that you trust the gpg key on the smartcard
+Now you need to tell new workplace that you trust the gpg key on the smartcard (once).
+
+On a new computer, where you intend to encrypt/decrypt using key from Yubikey,
+copy contents of [dotfiles/gnugpg/gpg.conf](https://github.com/Voronenko/dotfiles/blob/master/gnugpg/gpg.conf) to `~/.gnupg`:
+
+`cp ~/dotfiles/gnugpg/gpg.conf ~/.gnupg/`
+
+Depending on state, you might want to kill/restart gpg agent with
+
+`pkill gpg-agent` or`gpgconf --kill gpg-agent`
+
 
 [First steps for yubikey nitrokey](First-steps-for-yubikey---nitrokey)
 
