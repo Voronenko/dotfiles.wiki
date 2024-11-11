@@ -1,6 +1,6 @@
 ## `ydotool` works well in both the X11 _and_ Wayland window managers to press any keys, including Windows + D
 
-Credits: [Permalink](https://gabrielstaples.com/ydotool-tutorial/#ydotool-works-well-in-both-the-x11-and-wayland-window-managers-to-press-any-keys-including-windows--d-for-example)
+Credits: [https://gabrielstaples.com/ydotool-tutorial/#ydotool-works-well-in-both-the-x11-and-wayland-window-managers-to-press-any-keys-including-windows--d-for-example](https://gabrielstaples.com/ydotool-tutorial/#ydotool-works-well-in-both-the-x11-and-wayland-window-managers-to-press-any-keys-including-windows--d-for-example)
 
 Here is a full tutorial.
 
@@ -8,7 +8,7 @@ Note: `ydotool` is a universal replacement of `xdotool`, which is a tool to move
 
 _Tested on Ubuntu 22.04.2 with both the X11 and Wayland window managers (for how to change between the two, see my notes and screenshots [in my answer here](https://askubuntu.com/a/1470563/327339))._
 
-## 1\. Build and install `ydotool`:[Permalink](https://gabrielstaples.com/ydotool-tutorial/#1-build-and-install-ydotool "Permalink")
+## 1\. Build and install `ydotool`:
 
 See: [https://github.com/ReimuNotMoe/ydotool#build](https://github.com/ReimuNotMoe/ydotool#build).
 
@@ -47,9 +47,8 @@ First, build and install it:
     ydotoold --version
     
 
-## 2\. Now, use it: have `ydotool` press Windows + D[Permalink](https://gabrielstaples.com/ydotool-tutorial/#2-now-use-it-have-ydotool-press-windows--d "Permalink")
-
-#### Quick summary:[Permalink](https://gabrielstaples.com/ydotool-tutorial/#quick-summary "Permalink")
+## 2\. Now, use it: have `ydotool` press Windows + D
+#### Quick summary:
 
     # 1. start the `ydotoold` background daemon (`sudo -b` runs it in the
     # background; see `sudo -h`).
@@ -88,7 +87,7 @@ First, build and install it:
     gedit /usr/include/linux/input-event-codes.h
     
 
-#### Details:[Permalink](https://gabrielstaples.com/ydotool-tutorial/#details "Permalink")
+#### Details:
 
     # In one terminal, start the required background daemon process as root, but
     # setting its socket file to be accessible by your main user withOUT `sudo`. 
@@ -229,8 +228,7 @@ You can leave the background `ydotoold` background daemon running forever, but i
 
 Voila! I’m so happy I got this working! I now have a viable means of getting my [“show desktop”](https://askubuntu.com/a/1109490/327339) button to work again once I am forced to use Wayland, and once it [is less buggy](https://askubuntu.com/a/1470563/327339) and actually functions right.
 
-## What do keycodes `125:1 32:1 32:0 125:0` mean, and how do I find key codes I want to use?[Permalink](https://gabrielstaples.com/ydotool-tutorial/#what-do-keycodes-1251-321-320-1250-mean-and-how-do-i-find-key-codes-i-want-to-use "Permalink")
-
+## What do keycodes `125:1 32:1 32:0 125:0` mean, and how do I find key codes I want to use?
 See the `YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool key -h` help menu above. It states:
 
     Syntax: <keycode>:<pressed>
@@ -275,7 +273,7 @@ Therefore, `125:1 32:1 32:0 125:0` means, in this order: “press the Windows ke
 
 Notice that to activate the Windows + D shortcut key, you must _release the buttons in the opposite order they were pressed!_ You hold the Windows key while pressing and releasing the D key. So, be sure to release the buttons with `<keycode>:0` in the _opposite order_ that you pressed them.
 
-## Warnings in Wayland[Permalink](https://gabrielstaples.com/ydotool-tutorial/#warnings-in-wayland "Permalink")
+## Warnings in Wayland
 
 Note that I see this in the output when I run my `ydotoold` command above _in Wayland_ only:
 
@@ -316,7 +314,7 @@ In X11, I don’t get the warning. Here is the output when I run the daemon:
     READY
     
 
-## References:[Permalink](https://gabrielstaples.com/ydotool-tutorial/#references "Permalink")
+## References:
 
 1.  [The comment from @Rinzwind where I first found out about `ydotool`](https://askubuntu.com/questions/1470593/how-can-i-write-a-program-to-press-keys-such-as-windows-d-in-wayland-repla?noredirect=1#comment2577739_1470593)
 2.  https://github.com/ReimuNotMoe/ydotool - official repository for `ydotool`
