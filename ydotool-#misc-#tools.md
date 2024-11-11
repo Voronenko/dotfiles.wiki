@@ -1,4 +1,4 @@
-## `ydotool` works well in both the X11 _and_ Wayland window managers to press any keys, including Windows + D
+### `ydotool` works well in both the X11 _and_ Wayland window managers to press any keys, including Windows + D
 
 Credits: [https://gabrielstaples.com/ydotool-tutorial/#ydotool-works-well-in-both-the-x11-and-wayland-window-managers-to-press-any-keys-including-windows--d-for-example](https://gabrielstaples.com/ydotool-tutorial/#ydotool-works-well-in-both-the-x11-and-wayland-window-managers-to-press-any-keys-including-windows--d-for-example)
 
@@ -8,12 +8,13 @@ Note: `ydotool` is a universal replacement of `xdotool`, which is a tool to move
 
 _Tested on Ubuntu 22.04.2 with both the X11 and Wayland window managers (for how to change between the two, see my notes and screenshots [in my answer here](https://askubuntu.com/a/1470563/327339))._
 
-## 1\. Build and install `ydotool`:
+### 1\. Build and install `ydotool`:
 
 See: [https://github.com/ReimuNotMoe/ydotool#build](https://github.com/ReimuNotMoe/ydotool#build).
 
 First, build and install it:
 
+```sh
     # install dependencies
     sudo apt update
     sudo apt install git cmake scdoc
@@ -45,38 +46,41 @@ First, build and install it:
     
     # check the version; my output is `v1.0.4-0-g57ba7d0`
     ydotoold --version
-    
+```    
 
-## 2\. Now, use it: have `ydotool` press Windows + D
+### 2\. Now, use it: have `ydotool` press Windows + D
 #### Quick summary:
 
     # 1. start the `ydotoold` background daemon (`sudo -b` runs it in the
     # background; see `sudo -h`).
     # - It takes a couple seconds to fully start up and print "READY". Once it does
     #   that, hit Enter a couple times to clear out the command line.
-    sudo -b ydotoold --socket-path="$HOME/.ydotool_socket" --socket-own="$(id -u):$(id -g)"
+    `sudo -b ydotoold --socket-path="$HOME/.ydotool_socket" --socket-own="$(id -u):$(id -g)"`
     
     # 2. Use `ydotool`
     # - Have ydotool press Windows + D once to hide all windows, then make it wait 2
     #   seconds, then have it press Windows + D again to show all windows:
+    ```sh
     YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool key 125:1 32:1 32:0 125:0; \
         sleep 2; \
         YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool key 125:1 32:1 32:0 125:0
-    
+    ```
+
     # 3. Additional commands you may need: to show, kill, and help
     
     # See the `ydotoold` background running processes
-    ps auxf | grep ydotoold
+    `ps auxf | grep ydotoold`
     
     # Kill the `ydotoold` background running processes
-    sudo pkill ydotoold
+    `sudo pkill ydotoold`
     
     # View the `ydotool` main help menu, including a list of all sub-commands.
-    ydotool -h
+    `ydotool -h`
     
     # View the `ydotool` sub-command help menus. 
     # - Bug ( https://github.com/ReimuNotMoe/ydotool/issues/206 ): the daemon *must*
     #   be running first to see these help menus!
+```sh
     YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool key -h
     YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool click -h
     YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool mousemove -h
@@ -85,7 +89,7 @@ First, build and install it:
     # Open the Linux C header file containing all available key codes that `ydotool`
     # can press
     gedit /usr/include/linux/input-event-codes.h
-    
+```    
 
 #### Details:
 
@@ -97,14 +101,14 @@ First, build and install it:
     #   options.
     # - It takes a couple seconds to fully start up and print "READY". Once it does
     #   that, hit Enter a couple times to clear out the command line.
-    sudo -b ydotoold --socket-path="$HOME/.ydotool_socket" --socket-own="$(id -u):$(id -g)"
+    `sudo -b ydotoold --socket-path="$HOME/.ydotool_socket" --socket-own="$(id -u):$(id -g)"`
     
     # In the same terminal, or another terminal, send a signal to this running
     # background daemon via the open socket inter-process-communication
     # (IPC) pseudo-file. Here, we send the Windows + D shortcut key:
     #
     # Windows + D press and release: window toggle: this hides all windows.
-    YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool key 125:1 32:1 32:0 125:0
+    `YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool key 125:1 32:1 32:0 125:0`
     
 
 The `125:1 32:1 32:0 125:0` key codes tell the program to, in this order: “press the Windows key, press the D key, release the D key, release the Windows key”.
@@ -121,25 +125,27 @@ You can leave the background `ydotoold` background daemon running forever, but i
 
 1.  Kill `ydotoold`:
     
-         sudo pkill ydotoold
+         `sudo pkill ydotoold`
         
     
 2.  (Optional) see if `ydotoold` is running:
     
-         ps auxf | grep ydotoold
+         `ps auxf | grep ydotoold`
         
     
     Example run and output _before_ killing `ydotoold`. As you can see, my single call to `ydotoold` above actually spawned _3_ `ydotoold` processes, because the one I called spawned a sub process, which spawned a sub sub process.
     
+```sh
          $ ps auxf | grep ydotoold
          root     1772293  0.0  0.0  23004  5952 pts/4    S    22:00   0:00  |   |   \_ sudo ydotoold --socket-path=/home/gabriel/.ydotool_socket --socket-own=1000:1000
          root     1772304  0.0  0.0  23004   944 pts/6    Ss+  22:00   0:00  |   |   |   \_ sudo ydotoold --socket-path=/home/gabriel/.ydotool_socket --socket-own=1000:1000
          root     1772305  0.0  0.0   2776   956 pts/6    S    22:00   0:00  |   |   |       \_ ydotoold --socket-path=/home/gabriel/.ydotool_socket --socket-own=1000:1000
          gabriel+ 1792351  0.0  0.0  17864  2476 pts/4    S+   22:09   0:00  |   |   \_ grep --color=auto ydotoold
-        
+```        
     
 3.  Here is what the main `ydotool` help menu looks like. It shows the various sub-commands available:
-    
+
+```sh    
          $ ydotool -h
          Usage: ydotool <cmd> <args>
          Available commands:
@@ -149,12 +155,14 @@ You can leave the background `ydotoold` background daemon running forever, but i
            key
            debug
            bakers
+```
          Use environment variable YDOTOOL_SOCKET to specify daemon socket.
         
     
 4.  Here are some of the sub-command menus. Note that due to [this bug](https://github.com/ReimuNotMoe/ydotool/issues/206), you _must_ have the `ydotoold` daemon running first in order for the sub-command help menus to show up:
     1.  `key`: `YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool key -h`
-        
+
+```sh        
              $ YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool key -h
              Usage: key [OPTION]... [KEYCODES]...
              Emit key events.
@@ -174,10 +182,12 @@ You can leave the background `ydotoold` background daemon running forever, but i
              Non-interpretable values, such as 0, aaa, l0l, will only cause a delay.
             
              See `/usr/include/linux/input-event-codes.h' for available key codes (KEY_*).
+```
             
         
     2.  `click`: `YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool click -h`
-        
+   
+```sh     
              $ YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool click -h
              Usage: click [OPTION]... [BUTTONS]...
              Click mouse buttons.
@@ -207,10 +217,11 @@ You can leave the background `ydotoold` background daemon running forever, but i
                  0x41: right button down
                  0x82: middle button up
                The '0x' prefix can be omitted if you want.
-            
+```            
         
     3.  `mousemove`: `YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool mousemove -h`
-        
+   
+```sh     
              $ YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool mousemove -h
              Usage: mousemove [OPTION]... [-x <xpos> -y <ypos>] [-- <xpos> <ypos>]
              Move mouse pointer or wheel.
@@ -223,7 +234,7 @@ You can leave the background `ydotoold` background daemon running forever, but i
                -h, --help                 Display this help and exit
             
              You need to disable mouse speed acceleration for correct absolute movement.
-            
+```            
         
 
 Voila! I’m so happy I got this working! I now have a viable means of getting my [“show desktop”](https://askubuntu.com/a/1109490/327339) button to work again once I am forced to use Wayland, and once it [is less buggy](https://askubuntu.com/a/1470563/327339) and actually functions right.
@@ -243,6 +254,7 @@ See the `YDOTOOL_SOCKET="$HOME/.ydotool_socket" ydotool key -h` help menu above.
 
 So, open up your Linux `/usr/include/linux/input-event-codes.h` file to see all key codes:
 
+```sh
     # (my preference) open in the Sublime Text GUI
     subl /usr/include/linux/input-event-codes.h
     # open in the gedit GUI
@@ -251,7 +263,7 @@ So, open up your Linux `/usr/include/linux/input-event-codes.h` file to see all 
     nano /usr/include/linux/input-event-codes.h
     # open in vim (:q then Enter to exit)
     vi /usr/include/linux/input-event-codes.h
-    
+```    
 
 You can see what appears to be a _more-recent version_ of this file online in the Linux kernel here: [https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h](https://github.com/torvalds/linux/blob/master/include/uapi/linux/input-event-codes.h).
 
@@ -282,6 +294,7 @@ Note that I see this in the output when I run my `ydotoold` command above _in Wa
 
 I don’t really know what it means, but it seems important. Here is the full run and output:
 
+```sh
     $ sudo ydotoold --socket-path="$HOME/.ydotool_socket" --socket-own="$(id -u):$(id -g)"
     [sudo] password for gabriel: 
     Socket path: /home/gabriel/.ydotool_socket
@@ -291,7 +304,7 @@ I don’t really know what it means, but it seems important. Here is the full ru
     READY
     WARNING: running xinput against an Xwayland server. See the xinput man page for details.
     unable to find device pointer:ydotoold virtual device
-    
+```    
 
 `man xinput` shows the following, but again, I don’t really understand what this means either:
 
@@ -305,6 +318,7 @@ I don’t really know what it means, but it seems important. Here is the full ru
 
 In X11, I don’t get the warning. Here is the output when I run the daemon:
 
+```sh
     $ sudo ydotoold --socket-path="$HOME/.ydotool_socket" --socket-own="$(id -u):$(id -g)"
     [sudo] password for gabriel: 
     Socket path: /home/gabriel/.ydotool_socket
@@ -312,7 +326,7 @@ In X11, I don’t get the warning. Here is the output when I run the daemon:
     Socket permission: 0600
     Socket ownership: UID=1000, GID=1000
     READY
-    
+```    
 
 ## References:
 
