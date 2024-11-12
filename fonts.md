@@ -60,3 +60,8 @@ If you use [pre-patched fonts](https://github.com/gabrielelana/awesome-terminal-
 The [Nerd-Fonts](https://github.com/ryanoasis/nerd-fonts) project is an effort to create fonts truly tricked out with as many glyphs as possible. After installing `nerd-fonts` and configuring your terminal emulator to use one, configure Powerlevel9k by putting the following in your `~/.zshrc` **before you specify the powerlevel9k theme**:
 
     POWERLEVEL9K_MODE='nerdfont-complete'
+
+
+TLDR:
+
+
