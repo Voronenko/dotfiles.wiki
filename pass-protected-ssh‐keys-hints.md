@@ -42,7 +42,7 @@ pass /privatekeypass/somepass 2>/dev/null
 And then convince ssh-add to use that script:
 
 ```bash
-$ DISPLAY=1 SSH_ASKPASS="~/dotfiles/get_sshkey_pass" ssh-add test < /dev/null
+$ SSH_ASKPASS_REQUIRE=force SSH_ASKPASS="~/dotfiles/get_sshkey_pass" ssh-add test < /dev/null
 Identity added: test (slavko@rocketracoon)
 ```
 
@@ -62,7 +62,7 @@ $ cat /usr/local/sbin/auto-add-key
 echo $SSH_PASS
 ```
 
-$ SSH_PASS=test123 DISPLAY=1 SSH_ASKPASS=/usr/local/sbin/auto-add-key ssh-add test < /dev/null
+$ SSH_PASS=test123 SSH_ASKPASS_REQUIRE=force SSH_ASKPASS=/usr/local/sbin/auto-add-key ssh-add test < /dev/null
 Identity added: test (slavko@rocketracoon)
 ```
 
