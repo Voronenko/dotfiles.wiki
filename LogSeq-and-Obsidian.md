@@ -6,6 +6,17 @@ Tooling:
 
 ## Logseq Settings
 
+logseq/config.edn
+
+add
+
+```
+ :page-name-order "file"
+ :journal/file-name-format "yyyy-MM-dd"
+```
+
+Make sure format matches to chosen obsidian format for tasks (YYYY-MM-DD)
+
 ## Obsidian settings:
 
 ## Community plugins
@@ -29,7 +40,7 @@ Files and Links > Use Wikilinks > off
 
 Core Plugin > Daily Notes > On
 
-Daily Notes > date format > “YYYY_MM_DD”
+Daily Notes > date format > “YYYY-MM-DD”
 
 Daily Notes > new file location > “journals”
 
