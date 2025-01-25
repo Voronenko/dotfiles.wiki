@@ -4,6 +4,13 @@ Tooling:
 - https://logseq.com/
 - https://obsidian.md/
 
+
+## Obsidian Search hints
+
+Look for both tags:  `block:(#tag1 #tag2)`
+
+
+
 ## Logseq Settings
 
 logseq/config.edn
