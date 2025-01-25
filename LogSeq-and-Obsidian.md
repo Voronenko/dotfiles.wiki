@@ -62,3 +62,4 @@ i.e.
 Inspired by:
 
 - https://discuss.logseq.com/t/making-obsidian-play-nice-with-logseq/1185
+- https://www.youtube.com/watch?v=knxDHO3U2_8
