@@ -5,6 +5,7 @@ Tooling:
 - https://obsidian.md/
 
 
+
 ## Obsidian Search hints
 
 Look for both tags:  `block:(#tag1 #tag2)`
@@ -30,6 +31,7 @@ Make sure format matches to chosen obsidian format for tasks (YYYY-MM-DD)
 
 - Outliner https://github.com/vslinko/obsidian-outliner
 - Zoom https://github.com/vslinko/obsidian-zoom 
+- PlantUML https://github.com/joethei/obsidian-plantuml
 
 ### Pages
 managing pages
