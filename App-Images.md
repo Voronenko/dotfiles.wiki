@@ -58,3 +58,7 @@ https://developers.yubico.com/yubikey-manager-qt/Releases/yubikey-manager-qt-lat
 99 More to choose
 
 https://appimage.github.io/
+
+10. Redis GUI client
+
+https://github.com/tiny-craft/tiny-rdm/releases/download/v1.2.3/tiny-rdm_1.2.3_linux_amd64.AppImage
