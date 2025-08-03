@@ -42,6 +42,13 @@ usbipd: info: Using IP address 172.28.192.1 to reach the host.
 usbipd: info: Starting endless attach loop; press Ctrl+C to quit.
 WSL Attached
 ```
+
+If you have error about vhci_hcd can't be initialized, ensure that it works with manual mod probing. If yes, add this module for automatic activation
+
+```sh
+sudo modprobe vhci_hcd
+```
+
 Validate in linux with `lsusb`
 
 ```sh
